@@ -45,6 +45,7 @@
     <div class="wrap method-layout">
       <nav class="method-nav" aria-label="Methods contents" data-zh-aria="方法目录">
         <p><span class="copy-en">On this page</span><span class="copy-zh">方法目录</span></p>
+        <a href="#current-serving"><span class="copy-en">Current model</span><span class="copy-zh">当前模型</span></a>
         <a href="#target-title"><span class="copy-en">Targets</span><span class="copy-zh">预测对象</span></a>
         <a href="#input-title"><span class="copy-en">Predictors</span><span class="copy-zh">历史输入</span></a>
         <a href="#model-title"><span class="copy-en">Baselines</span><span class="copy-zh">基准模型</span></a>
@@ -63,6 +64,15 @@
           <p><span class="copy-en">The public passenger archive currently covers through 9 December. This website presents historical simulations, the research architecture and release status. The exact inputs and model used in a competition submission are recorded with that submission.</span><span class="copy-zh">公开客流归档现已覆盖至12月9日。本网页展示历史模拟、研究架构和发布状态；每次比赛实际采用的模型与输入另随当轮提交材料留档。</span></p>
           <p class="method-links"><a href="https://tourismforecasting.net/tfc/rules.html"><span class="copy-en">Official schedule and requirements ↗</span><span class="copy-zh">官方赛程与材料要求 ↗</span></a> <a href="https://tourismforecasting.net/tfc/data_release.html"><span class="copy-en">Official data and templates ↗</span><span class="copy-zh">官方数据与模板 ↗</span></a></p>
         </div>
+      </section>
+      <section id="current-serving" aria-labelledby="current-serving-title">
+        <div class="section-heading"><div><h2 id="current-serving-title"><span class="copy-en">Current preparation: MM-PortFlow-Sparse</span><span class="copy-zh">当前准备版本：MM-PortFlow-Sparse</span></h2></div></div>
+        <div class="card method-card">
+          <p><span class="copy-en">Updated 11 December 2026. The current serving candidate applies our trained shared and control-point-specific nonlinear correction to a fixed public Chronos-2 prior. Its 56 correction variables describe observed arrivals, known calendar dates, prior quantiles and past movement patterns. Every point forecast executes the trained MM-PortFlow module.</span><span class="copy-zh">2026年12月11日更新。当前候选用自研、已训练的共享及口岸特定非线性模块，校正固定公开 Chronos-2 先验。56项校正变量来自历史客流、已知日历、先验分位数和历史流动模式。每个点预测均实际经过 MM-PortFlow 的训练模块。</span></p>
+          <p><span class="copy-en">Each seed corrects and clips its point before the two seed predictions are averaged. The original prior supplies the interval bounds. Geographic distances regularize coefficients during training. Text, photo and video research branches remain separate; they have not established a stable incremental gain for this serving candidate.</span><span class="copy-zh">各随机种子先校正并裁剪点预测，再将两者平均。区间上下限保留原先验分位数；口岸距离用于训练期的系数正则。图文视频研究分支仍单独保留，尚未为该候选确立稳定额外收益。</span></p>
+          <p><span class="copy-en">Chronos-2 is an external Amazon pretrained component. The multimodal directed-routing diagram below describes a separate research branch. Official-round inputs, forecasts and submission files remain private.</span><span class="copy-zh">Chronos-2 是 Amazon 的外部预训练组件。下方多模态有向分流图展示另一研究分支。正式轮次输入、预测和提交文件保持队内保存。</span></p>
+        </div>
+        <figure class="architecture-figure"><a class="architecture-image" href="assets/mm-portflow-sparse-current.svg"><img src="assets/mm-portflow-sparse-current.svg" alt="Current MM-PortFlow-Sparse forecast pipeline, learned correction and training regularization" data-zh-alt="当前 MM-PortFlow-Sparse 预测链路、自研校正和训练正则" width="1700" height="1050" loading="lazy"></a><figcaption><span class="copy-en">Current implementation. Symbols and matrices are schematic; geographic links represent coefficient regularization.</span><span class="copy-zh">当前实现。符号和矩阵为示意；地理连线表示系数正则。</span></figcaption></figure>
       </section>
       <section aria-labelledby="target-title">
         <div class="section-heading">
@@ -132,7 +142,7 @@
       </section>
       <section id="multimodal-method" aria-labelledby="media-method-title">
         <div class="section-heading">
-          <div><h2 id="media-method-title"><span class="copy-en">MM-PortFlow: from data to forecasts</span><span class="copy-zh">MM-PortFlow：从数据到预测</span></h2>
+          <div><h2 id="media-method-title"><span class="copy-en">Multimodal research branch: from data to forecasts</span><span class="copy-zh">多模态研究分支：从数据到预测</span></h2>
           <p><span class="copy-en">MM-PortFlow produces 15-day forecasts for two visitor groups across ten proxy checkpoints.</span><span class="copy-zh">MM-PortFlow 输出两个客群在十个代理口岸的 15 日预测。</span></p></div>
           <a class="text-link" href="index.html#multimodal"><span class="copy-en">View experiment ↗</span><span class="copy-zh">查看实验结果 ↗</span></a>
         </div>
