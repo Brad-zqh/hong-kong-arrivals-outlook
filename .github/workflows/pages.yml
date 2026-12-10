@@ -20,9 +20,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 8
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      publish: ${{ steps.window.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,7 +47,15 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
+  deploy:
+    needs: publish
+    if: needs.publish.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy
-        if: steps.window.outputs.publish == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
