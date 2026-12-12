@@ -1,1 +1,1 @@
-window.SOURCES = {"checkedAt": "2026-12-10 12:00 (UTC+8)", "database": true, "templateRounds": [], "organizerError": false, "passengers": {"through": "2026-12-09", "arrivalRows": 32077}};
+window.SOURCES = {"checkedAt": "2026-12-12 12:08 (UTC+8)", "database": true, "templateRounds": [1], "organizerError": false, "passengers": {"through": "2026-12-11", "arrivalRows": 32105}};
