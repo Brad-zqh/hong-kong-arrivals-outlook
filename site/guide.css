@@ -3,6 +3,14 @@
   margin-bottom: 1.45rem;
 }
 
+.round-readiness { padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.readiness-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.15rem 0; }
+.readiness-grid > div { padding-left: .8rem; border-left: 2px solid var(--accent); min-width: 0; }
+.readiness-grid dt { font-size: .8rem; color: var(--muted); }
+.readiness-grid dd { margin: .35rem 0 0; font-weight: 650; }
+@media (max-width: 900px) { .readiness-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .readiness-grid { grid-template-columns: minmax(0, 1fr); } }
+
 .guide-heading h2 {
   font-size: clamp(1.55rem, 3vw, 2.45rem);
   letter-spacing: -.025em;
