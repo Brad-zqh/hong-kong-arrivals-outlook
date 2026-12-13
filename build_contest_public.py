@@ -29,8 +29,9 @@ def build(out: Path) -> dict:
     for page in ('index.html', 'methods.html', 'research.html', 'rehearsals.html'):
         (out/page).write_text(html, encoding='utf8')
     (out/'en').mkdir(exist_ok=True)
+    english = (ROOT/'contest-status-en.html').read_text(encoding='utf8')
     for page in ('index.html', 'methods.html'):
-        (out/'en'/page).write_text(html.replace('<head>', '<head><base href="../">'), encoding='utf8')
+        (out/'en'/page).write_text(english.replace('<head>', '<head><base href="../">'), encoding='utf8')
     (out/'assets').mkdir(exist_ok=True)
     for name in ASSETS:
         shutil.copy2(ROOT/'site/assets'/name, out/'assets'/name)
