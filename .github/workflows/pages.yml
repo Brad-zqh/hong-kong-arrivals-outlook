@@ -42,11 +42,14 @@ jobs:
       - name: Configure Pages
         if: steps.window.outputs.publish == 'true'
         uses: actions/configure-pages@v5
+      - name: Build competition-period publication allowlist
+        if: steps.window.outputs.publish == 'true'
+        run: python -B build_contest_public.py
       - name: Upload static website
         if: steps.window.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: local/public-contest-current
   deploy:
     needs: publish
     if: needs.publish.outputs.publish == 'true'
