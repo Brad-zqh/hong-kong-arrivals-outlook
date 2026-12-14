@@ -56,7 +56,7 @@ html[lang="en"] .copy-zh, html[lang="zh-Hans"] .copy-en { display: none; }
 .nav { display: flex; align-items: center; gap: 16px; min-height: 74px; }
 .nav nav { margin-left: auto; }
 .nav .mast-affiliations { flex-wrap: nowrap; gap: 8px; padding-inline-start: 10px; border-inline-start: 1px solid var(--line); }
-.nav .mast-affiliations img { height: 19px; }
+.nav .mast-affiliations :is(.zju-mark, .surrey-mark) { height: 26px; }
 .nav .mast-affiliations .polyu-emblem { width: 20px; height: 20px; }
 .nav .mast-affiliations .polyu-mark { height: 20px; }
 .nav .mast-affiliations .polyu-link { gap: 4px; font-size: .625rem; white-space: nowrap; }
@@ -385,7 +385,7 @@ footer { background: #fff; border-top: 1px solid var(--line); color: var(--muted
   .checkpoint-toolbar .checkpoint-picker { display: grid; width: 100%; gap: 4px; }
   .checkpoint-picker select { width: 100%; }
   .nav .mast-affiliations { gap: 4px; padding-inline-start: 5px; }
-  .nav .mast-affiliations img { height: 15px; }
+  .nav .mast-affiliations :is(.zju-mark, .surrey-mark) { height: clamp(15px, 14vw - 30px, 26px); }
   .nav .mast-affiliations .polyu-emblem, .nav .mast-affiliations .polyu-mark { height: 17px; }
   .nav .mast-affiliations .polyu-emblem { width: 17px; }
   .checkpoint-marker:not(.checkpoint-inset) { min-width: 18px; height: 18px; padding: 0 2px; border-width: 1px; font-size: .59rem; }
@@ -440,7 +440,6 @@ footer { background: #fff; border-top: 1px solid var(--line); color: var(--muted
 }
 @media (max-width: 380px) {
   .nav { column-gap: 5px; }
-  .nav .mast-affiliations img { height: 13px; }
   .checkpoint-marker[data-point="3"] .checkpoint-marker-label { top: calc(100% + 4px); right: auto; left: 50%; transform: translateX(-50%); }
   .checkpoint-inset .checkpoint-marker-label { top: calc(100% + 4px); left: 50%; transform: translateX(-50%); }
   .nav nav a { font-size: .7rem; }
