@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import shutil
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -15,6 +16,30 @@ ASSETS = ('ikun-avatar.png', 'ikun-court.webp', 'victoria-harbour.webp',
 
 def read_script(path):
     return json.loads(path.read_text(encoding='utf8').partition('=')[2].strip().rstrip(';'))
+
+
+class LayoutCheck(HTMLParser):
+    """Catch broken nesting before a section can spill into a sidebar grid."""
+    containers = {'main', 'nav', 'section', 'article', 'div', 'aside', 'header', 'footer'}
+
+    def __init__(self, path):
+        super().__init__()
+        self.path = path
+        self.stack = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.containers:
+            self.stack.append(tag)
+
+    def handle_endtag(self, tag):
+        if tag in self.containers:
+            if not self.stack or self.stack.pop() != tag:
+                raise ValueError(f'{self.path}:{self.getpos()[0]} unexpected </{tag}>')
+
+    def close(self):
+        super().close()
+        if self.stack:
+            raise ValueError(f'{self.path} unclosed {self.stack}')
 
 
 def build(out):
@@ -37,7 +62,11 @@ def build(out):
     if any(day > '2026-10-19' or f'research-data/{day}.js' not in files for day in origins):
         raise ValueError('Unexpected evaluation origin')
     for key in ('index.html','methods.html','research.html','rehearsals.html'):
-        if 'class="language-toggle"' not in files[key].read_text(encoding='utf8'):
+        html = files[key].read_text(encoding='utf8')
+        layout = LayoutCheck(key)
+        layout.feed(html)
+        layout.close()
+        if 'class="language-toggle"' not in html:
             raise ValueError(key)
     for name in ASSETS:
         files['assets/'+name] = ROOT/'site/assets'/name

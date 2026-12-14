@@ -7,7 +7,7 @@
   <title>Forecasting Methods | IKUN</title>
   <link rel="icon" href="assets/ikun-avatar.png" type="image/png">
   <script src="language.js?v=research"></script>
-  <link rel="stylesheet" href="style.css?v=round1-mm">
+  <link rel="stylesheet" href="style.css?v=round1-methods-2">
 </head>
 <body>
   <a class="skip-link" href="#top"><span class="copy-en">Skip to content</span><span class="copy-zh">跳到正文</span></a>
@@ -135,18 +135,22 @@
       </section>
       <section id="multimodal-method" aria-labelledby="media-method-title">
         <div class="section-heading">
-<h2 id="media-method-title"><span class="copy-en">Earlier multimodal experiments</span><span class="copy-zh">多模态历史实验</span></h2><p><span class="copy-en">These experiments tested alternative ways of combining text, photos and video with arrivals. They predate the Round 1 model.</span><span class="copy-zh">以下历史实验比较了多种图文视频与客流的融合方式，早于本轮模型。</span></p></div>
+          <div>
+            <h2 id="media-method-title"><span class="copy-en">Earlier multimodal experiments</span><span class="copy-zh">多模态历史实验</span></h2>
+            <p><span class="copy-en">These experiments tested alternative ways of combining text, photos and video with arrivals. They predate the Round 1 model.</span><span class="copy-zh">以下历史实验比较了多种图文视频与客流的融合方式，早于本轮模型。</span></p>
+          </div>
           <a class="text-link" href="index.html#multimodal"><span class="copy-en">View experiment ↗</span><span class="copy-zh">查看实验结果 ↗</span></a>
         </div>
         <div class="method-models">
           <article class="card method-card" id="cue-method">
             <h3><span class="copy-en">How text, images and video enter the model</span><span class="copy-zh">图文视频怎样进模型</span></h3>
-<p><span class="copy-en">We compared media embeddings with indicators for travel plans, events, crossings and queues. The same post can mention an attraction and a train station, so a location reference alone does not establish that a trip took place.</span><span class="copy-zh">在早期实验中，我们比较了媒体向量和出行计划、活动、过关及排队等指标。同一条帖子可以提及景点和车站，仅凭地名无法确定真实出行。</span></p>
+            <p><span class="copy-en">We compared media embeddings with indicators for travel plans, events, crossings and queues. We used posting times to reconstruct these indicators for each historical forecast.</span><span class="copy-zh">在早期实验中，我们比较了媒体向量和出行计划、活动、过关及排队等指标。回溯每次历史预测时，我们按发帖时间重建这些指标。</span></p>
+            <p><span class="copy-en">The same post can mention an attraction and a train station, so a location reference alone does not establish that a trip took place.</span><span class="copy-zh">同一条帖子可以提及景点和车站，仅凭地名无法确定真实出行。</span></p>
             <a class="text-link" href="index.html#evidence"><span class="copy-en">View media examples ↗</span><span class="copy-zh">查看图文视频样例 ↗</span></a>
           </article>
           <article class="card method-card">
             <h3><span class="copy-en">Two representations, three fusion positions</span><span class="copy-zh">两类表征，三个融合位置</span></h3>
-            <p><span class="copy-en">Using the same daily and weekly encoder, compare direct media embeddings and aligned cues at the input, intermediate representation and forecast stages. The retrospective reconstructs cues by posting time.</span><span class="copy-zh">在同一个日与周时序骨干上，比较直接输入图文视频向量和输入对齐线索。分别在输入层、中间表示或预测后融合。历史对照按发帖时间重建线索。</span></p>
+            <p><span class="copy-en">Using the same daily and weekly encoder, we compared media embeddings with aligned cues at the input, intermediate representation and forecast stages.</span><span class="copy-zh">我们采用相同的日、周时序编码器，分别在输入层、中间表示和预测后融合媒体向量或对齐线索，比较两类表征的效果。</span></p>
             <p><span class="copy-en">Cue-masked attention uses the frozen arrivals state to query eligible media roles and learn a bounded residual. In a separate attention experiment with daily training origins, five-round mean MASE was 0.962, compared with 0.959 for arrivals and calendar and 0.971 for early fusion of aligned cues.</span><span class="copy-zh">线索掩码注意力以冻结的客流状态为查询，选择有效模态并学习有界修正。在每日训练起点的独立注意力实验中，五轮平均 MASE 为 0.962，同批客流加日历为 0.959，线索早期融合为 0.971。</span></p>
           </article>
         </div>
