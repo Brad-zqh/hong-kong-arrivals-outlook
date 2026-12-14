@@ -1,9 +1,9 @@
-# IKUN · 香港入境预测赛事日程
+# IKUN · Hong Kong visitor arrivals
 
-赛期公开页提供[官方发布入口与五轮日程](https://brad-zqh.github.io/hong-kong-arrivals-outlook/)。详细方法、架构图、实验中间结果和预测文件在队内私有材料中审阅。
+[Home](https://brad-zqh.github.io/hong-kong-arrivals-outlook/) · [Forecast history](https://brad-zqh.github.io/hong-kong-arrivals-outlook/rehearsals.html) · [Evaluation](https://brad-zqh.github.io/hong-kong-arrivals-outlook/research.html) · [MM-PortFlow](https://brad-zqh.github.io/hong-kong-arrivals-outlook/methods.html#architecture)
 
-GitHub Pages 仅发布 `build_contest_public.py` 的显式白名单输出，不再把整个研究网站目录上传。官方数据状态由 `refresh_sources.py` 更新。手动构建：`python -B build_contest_public.py`。
+The bilingual site includes the ten-checkpoint map, five historical rehearsals, 41 historical evaluation dates, the MM-PortFlow architecture and the official calendar. Each historical experiment identifies its own dates and models. The competition workbook and model implementation are distributed separately to the organisers.
 
-[官方规则](https://tourismforecasting.net/tfc/rules.html) · [数据及原始模板](https://tourismforecasting.net/tfc/data_release.html)
+The Pages workflow reads the public release status and builds the files listed in public-files.txt with the shared visual assets. Run python -B build_contest_public.py to check a local copy in local/public-contest-current. The historical website sources under site/ stay separate.
 
-2026-12-13 起收紧当前分支与网页发布范围。此前公开提交和第三方缓存未重写或清除；本次变更不表示能够撤销既往公开访问。研究材料已在 E 盘队内副本中逐文件核验保存。
+[Competition rules](https://tourismforecasting.net/tfc/rules.html) · [Official releases](https://tourismforecasting.net/tfc/data_release.html)

@@ -1,8 +1,8 @@
-"""Build the competition-period site from an explicit publication allowlist."""
-from __future__ import annotations
+"""Build IKUN Pages from reviewed historical data and public presentations."""
 import argparse
 import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -13,42 +13,60 @@ ASSETS = ('ikun-avatar.png', 'ikun-court.webp', 'victoria-harbour.webp',
           'bricolage-grotesque.woff2', 'bricolage-OFL.txt')
 
 
-def build(out: Path) -> dict:
-    """Publish only the status page, original public-source status and assets."""
-    if out.resolve() == (ROOT/'site').resolve():
-        raise ValueError('Build outside the original research website')
-    out.mkdir(parents=True, exist_ok=True)
-    # No recursive deletion: reject stale files beyond the known allowlist.
-    expected = {'index.html', 'methods.html', 'research.html', 'rehearsals.html',
-                'sources.js', 'en/index.html', 'en/methods.html', 'PUBLICATION.json'}
-    expected.update('assets/'+name for name in ASSETS)
-    stale = [str(p.relative_to(out)) for p in out.rglob('*') if p.is_file() and str(p.relative_to(out)).replace('\\','/') not in expected]
-    if stale:
-        raise ValueError(f'Unexpected files in public build: {stale}')
-    html = (ROOT/'contest-status.html').read_text(encoding='utf8')
-    for page in ('index.html', 'methods.html', 'research.html', 'rehearsals.html'):
-        (out/page).write_text(html, encoding='utf8')
-    (out/'en').mkdir(exist_ok=True)
-    english = (ROOT/'contest-status-en.html').read_text(encoding='utf8')
-    for page in ('index.html', 'methods.html'):
-        (out/'en'/page).write_text(english.replace('<head>', '<head><base href="../">'), encoding='utf8')
-    (out/'assets').mkdir(exist_ok=True)
+def read_script(path):
+    return json.loads(path.read_text(encoding='utf8').partition('=')[2].strip().rstrip(';'))
+
+
+def build(out):
+    public = ROOT / 'public'
+    approved = (ROOT/'public-files.txt').read_text(encoding='utf8').splitlines()
+    files = {key: public/key for key in approved}
+    if len(approved) != len(files):
+        raise ValueError('Duplicate publication entry')
+    for name, path in files.items():
+        if not path.resolve().is_relative_to(public.resolve()) or path.is_symlink():
+            raise ValueError(name)
+        if path.suffix not in {'.html', '.css', '.js', '.png', '.webp', '.mp4', '.csv', '.xlsx'}:
+            raise ValueError(name)
+        if path.suffix == '.xlsx' and not re.fullmatch(r'exports/rehearsal-round-[1-5]\.xlsx', name):
+            raise ValueError(name)
+    rounds = read_script(files['rehearsal.js'])['rounds']
+    if len(rounds) != 5 or any(len(r['data']) != 300 or max(d[0] for d in r['data']) > '2026-04-30' for r in rounds):
+        raise ValueError('Historical rounds only')
+    origins = read_script(files['research-data/study.js'])['origins']
+    if any(day > '2026-10-19' or f'research-data/{day}.js' not in files for day in origins):
+        raise ValueError('Unexpected evaluation origin')
+    for key in ('index.html','methods.html','research.html','rehearsals.html'):
+        if 'class="language-toggle"' not in files[key].read_text(encoding='utf8'):
+            raise ValueError(key)
     for name in ASSETS:
-        shutil.copy2(ROOT/'site/assets'/name, out/'assets'/name)
-    source = ROOT/'local/sources.js' if (ROOT/'local/sources.js').exists() else ROOT/'site/sources.js'
-    shutil.copy2(source, out/'sources.js')
-    files = [dict(file=p.relative_to(out).as_posix(), sha256=hashlib.sha256(p.read_bytes()).hexdigest())
-             for p in sorted(out.rglob('*')) if p.is_file() and p.name != 'PUBLICATION.json']
-    manifest = dict(publication_mode='competition_status_only', method_pages_published=False,
-                    model_architecture_published=False, intermediate_results_published=False,
-                    forecasts_published=False, files=files,
-                    previous_repository_history_not_rewritten=True)
-    (out/'PUBLICATION.json').write_text(json.dumps(manifest, indent=2)+'\n', encoding='utf8')
+        files['assets/'+name] = ROOT/'site/assets'/name
+    local = ROOT/'local/sources.js'
+    files['sources.js'] = local if local.exists() else ROOT/'site/sources.js'
+    status = read_script(files['sources.js'])
+    if not set(status) <= {'checkedAt','database','templateRounds','organizerError','passengers'}:
+        raise ValueError('Unexpected fields in source status')
+    if not out.resolve().is_relative_to((ROOT/'local').resolve()):
+        raise ValueError('Publish to an isolated local build')
+    out.mkdir(parents=True, exist_ok=True)
+    stale = [p.name for p in out.rglob('*') if p.is_symlink() or
+             (p.is_file() and p.relative_to(out).as_posix() not in set(files) | {'PUBLICATION.json'})]
+    if stale:
+        raise ValueError(stale)
+    manifest = dict(publication_mode='historical_explorer_and_model', method_pages_published=True,
+                    model_architecture_published=True, historical_forecasts_published=True,
+                    competition_forecast_values_published=False, forecasting_code_published=False,
+                    historical_origins=len(origins), files=[])
+    for name, source in sorted(files.items()):
+        dst = out/name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source,dst)
+        manifest['files'].append(dict(file=name,sha256=hashlib.sha256(dst.read_bytes()).hexdigest()))
+    (out/'PUBLICATION.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf8')
     return manifest
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out', type=Path, default=ROOT/'local/public-contest-current')
-    args = parser.parse_args()
-    print(json.dumps(build(args.out)))
+    parser.add_argument('--out',type=Path,default=ROOT/'local/public-contest-current')
+    print(json.dumps(build(parser.parse_args().out)))
