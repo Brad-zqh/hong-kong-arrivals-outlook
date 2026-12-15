@@ -75,6 +75,20 @@ def build(out):
                 raise ValueError('Invalid historical interval')
     if [sum(p[j] for p in study['platforms']) for j in range(1,5)] != [846,503,237,216]:
         raise ValueError('Unexpected input counts')
+    # Rows follow the eight public windows. Pairs are MASE7 and MAE, days 2–15.
+    runs = read_script(files['forecast-runs.js'])
+    if (len(runs) != 8 or any(len(row) != 3 for row in runs)
+            or any(len(pair) != 2 or not all(type(x) in (float, int) and math.isfinite(x) and x > 0
+                   for x in pair) for row in runs for pair in row)):
+        raise ValueError('Invalid backtest scores')
+    for i, panel in enumerate(study['history']):
+        mae = sum(abs(v[1]-v[3]) for j,v in enumerate(panel['values']) if j%15) / 280
+        if abs(mae-runs[i][0][1]) >= 0.001:
+            raise ValueError('Backtest windows out of order')
+    for i, model in enumerate(study['score'][:3]):
+        for j in (0,1):
+            if not math.isclose(sum(r[i][j] for r in runs)/8, model[j+1], abs_tol=1e-7):
+                raise ValueError('Inconsistent mean scores')
     if 'window.IKUN_LOCAL_BOOK=' in files['index.html'].read_text(encoding='utf8'):
         raise ValueError('The local copy must stay outside the public tree')
     origins = read_script(files['research-data/study.js'])['origins']
