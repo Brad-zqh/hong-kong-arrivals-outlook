@@ -61,13 +61,29 @@ def build(out):
     origins = read_script(files['research-data/study.js'])['origins']
     if any(day > '2026-10-19' or f'research-data/{day}.js' not in files for day in origins):
         raise ValueError('Unexpected evaluation origin')
-    for key in ('index.html','methods.html','research.html','rehearsals.html'):
+    for key in ('index.html','methods.html','research.html','rehearsals.html','coverage.html'):
         html = files[key].read_text(encoding='utf8')
         layout = LayoutCheck(key)
         layout.feed(html)
         layout.close()
-        if 'class="language-toggle"' not in html:
+        if 'class="language-toggle"' not in html or 'href="coverage.html"' not in html:
             raise ValueError(key)
+    # Only period totals for eight platforms plus their union, city and ten checkpoints.
+    groups = read_script(files['coverage-months.js'])
+    if set(groups) != {'1', '7', '28'}:
+        raise ValueError('Unexpected coverage windows')
+    for periods in groups.values():
+        for item in periods:
+            if (set(item) != {'first', 'last', 'n', 'recent', 'counts'} or
+                not all(re.fullmatch(r'\d{4}-\d{2}-\d{2}', item[k]) for k in ('first', 'last')) or
+                type(item['recent']) is not bool or not 1 <= item['n'] <= 31 or
+                len(item['counts']) != 9 or any(len(areas) != 11 for areas in item['counts'])):
+                raise ValueError('Unexpected coverage breakdown')
+            for areas in item['counts']:
+                for values in areas:
+                    if (len(values) != 5 or not all(type(x) is int and x >= 0 for x in values)
+                            or max(values[:3]) > item['n'] or values[3] > min(values[:3])):
+                        raise ValueError('Invalid coverage totals')
     for name in ASSETS:
         files['assets/'+name] = ROOT/'site/assets'/name
     local = ROOT/'local/sources.js'

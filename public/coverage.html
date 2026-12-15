@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-title-en="Multimodal data coverage | IKUN" data-title-zh="多模态数据覆盖 | IKUN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore text, photo and video coverage across eight platforms and ten Hong Kong border checkpoints, January 2023 to December 2026.">
+  <title>Multimodal data coverage | IKUN</title>
+  <link rel="icon" href="assets/ikun-avatar.png" type="image/png">
+  <link rel="stylesheet" href="style.css?v=coverage1">
+  <link rel="stylesheet" href="coverage.css">
+  <script src="language.js?v=coverage1"></script>
+  <script defer src="coverage-months.js"></script>
+  <script defer src="coverage.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#top"><span class="copy-en">Skip to content</span><span class="copy-zh">跳到正文</span></a>
+  <header class="masthead">
+    <div class="wrap nav">
+      <a class="brand" aria-label="IKUN" href="index.html"><img class="team-avatar" src="assets/ikun-avatar.png" alt="" width="36" height="36"><span>IKUN</span></a>
+      <div class="affiliations mast-affiliations" role="group" aria-label="Team affiliations" data-zh-aria="队伍成员所在院校">
+        <span role="img" aria-label="Zhejiang University" data-zh-aria="浙江大学"><img class="zju-mark" src="assets/zhejiang-university-lockup.webp" width="664" height="210" alt=""></span>
+        <span role="img" aria-label="University of Surrey" data-zh-aria="萨里大学"><img class="surrey-mark" src="assets/university-of-surrey-lockup.webp" width="918" height="288" alt=""></span>
+        <span class="polyu-lockup" role="img" aria-label="The Hong Kong Polytechnic University" data-zh-aria="香港理工大学"><span class="polyu-emblem" aria-hidden="true"><img class="polyu-mark" src="assets/hong-kong-polytechnic.webp" width="450" height="86" alt=""></span><span lang="en">The Hong Kong<br>Polytechnic University</span></span>
+      </div>
+      <nav aria-label="Main navigation" data-zh-aria="主要导航">
+        <a href="index.html"><span class="copy-en">Home</span><span class="copy-zh">首页</span></a>
+        <a href="rehearsals.html"><span class="copy-en">Rehearsals</span><span class="copy-zh">历史模拟</span></a>
+        <a href="coverage.html" aria-current="page"><span class="copy-en">Coverage</span><span class="copy-zh">数据覆盖</span></a>
+        <a href="research.html"><span class="copy-en">Evaluation</span><span class="copy-zh">预测评估</span></a>
+        <a href="index.html#multimodal"><span class="copy-en">Multimodal</span><span class="copy-zh">多模态</span></a>
+        <a href="index.html#evidence"><span class="copy-en">Evidence</span><span class="copy-zh">数据样例</span></a>
+        <a href="methods.html"><span class="copy-en">Methods</span><span class="copy-zh">方法</span></a>
+        <a href="index.html#calendar"><span class="copy-en">Schedule</span><span class="copy-zh">正式赛程</span></a>
+      </nav>
+      <button type="button" class="language-toggle" hidden><span class="language-icon" aria-hidden="true">◎</span><span class="copy-en" lang="zh-Hans">中文</span><span class="copy-zh" lang="en">English</span></button>
+    </div>
+  </header>
+  <main class="wrap" id="top" tabindex="-1">
+    <div class="row kicker">
+      <span><b>MM-PortFlow</b>　/　<span class="copy-en">Tourism data archive</span><span class="copy-zh">旅游数据档案</span></span>
+      <span><span class="copy-en">1 Jan 2023 – 15 Dec 2026 · As of 14:32 Hong Kong time</span><span class="copy-zh">2023.01.01 – 2026.12.15　·　截至香港时间 14:32，当日数据不完整</span></span>
+    </div>
+    <h1><span class="copy-en">Multimodal data at Hong Kong’s ten checkpoints</span><span class="copy-zh">香港十个口岸的多模态数据覆盖</span></h1>
+    <p id="headline" aria-live="polite"><span class="copy-en">Coverage by publication date</span><span class="copy-zh">按帖子发布日期统计</span></p>
+    <div class="row top">
+      <div class="labels">
+        <label><span class="copy-en">Period</span><span class="copy-zh">时段</span><select id="period"></select></label>
+        <label><span class="copy-en">Source</span><span class="copy-zh">来源</span><select id="platform"></select></label>
+        <label><span class="copy-en">Window</span><span class="copy-zh">窗口</span><select id="wind"></select></label>
+        <button id="clear"><span class="copy-en">Reset</span><span class="copy-zh">重置</span></button>
+      </div>
+      <div id="modes" role="group" aria-label="Media type" data-zh-aria="选择数据类型"></div>
+    </div>
+    <noscript><span class="copy-en">Enable JavaScript for the interactive monthly table.</span><span class="copy-zh">请开启 JavaScript 查看交互式月度统计。</span></noscript>
+    <div class="totals" id="stats"></div>
+    <section class="panel" aria-labelledby="heatTitle">
+      <div class="bar">
+        <h2><span class="sectionnum">01</span><span id="heatTitle"></span></h2>
+        <button id="export"><span class="copy-en">Download CSV ↓</span><span class="copy-zh">导出当前明细 CSV ↓</span></button>
+      </div>
+      <div class="row">
+        <div class="bands" id="scale"></div>
+        <span class="minor"><span class="copy-en">Grey means 0% coverage. Darker blue indicates higher coverage.</span><span class="copy-zh">浅灰表示覆盖率为零，蓝色越深覆盖率越高。</span></span>
+      </div>
+      <p class="minor swipe"><span class="copy-en">Swipe to see more months and totals →</span><span class="copy-zh">横向滑动，查看更多月份和合计 →</span></p>
+      <div class="scroller" tabindex="0" role="region" aria-labelledby="heatTitle"><div id="map"></div></div>
+      <div id="detail" aria-live="polite"></div>
+      <p class="minor" id="rule"></p>
+    </section>
+    <section class="panel" aria-labelledby="platformTitle">
+      <div class="row">
+        <h2 id="platformTitle"><span class="sectionnum">02</span><span class="copy-en">Coverage by platform</span><span class="copy-zh">八个平台的覆盖情况</span></h2>
+        <span class="tag" id="periodNote"></span>
+      </div>
+      <p class="minor swipe"><span class="copy-en">Swipe to compare media types →</span><span class="copy-zh">横向滑动，比较不同类型的覆盖率 →</span></p>
+      <div class="scroller" tabindex="0" role="region" aria-labelledby="platformTitle">
+        <table aria-labelledby="platformTitle">
+          <thead><tr><th><span class="copy-en">Platform</span><span class="copy-zh">平台</span></th><th><span class="copy-en">Posts</span><span class="copy-zh">文本记录数</span></th><th><span class="copy-en">Text</span><span class="copy-zh">文本覆盖</span></th><th><span class="copy-en">Photos</span><span class="copy-zh">照片覆盖</span></th><th><span class="copy-en">Video</span><span class="copy-zh">视频覆盖</span></th><th><span class="copy-en">All three</span><span class="copy-zh">三类齐备</span></th><th><span class="copy-en">Posts linked to one checkpoint</span><span class="copy-zh">可归口岸记录数</span></th><th id="portHead"></th></tr></thead>
+          <tbody id="pt"></tbody><tfoot id="tf"></tfoot>
+        </table>
+      </div>
+      <p class="minor"><span class="copy-en">The first four percentages cover Hong Kong as a whole. The last column measures the selected media type at individual checkpoints. Choose a platform to update the heatmap. Overlapping dates count once when platforms are combined.</span><span class="copy-zh">前四项覆盖率按全港计算，末列按十个口岸分别计算后汇总。点击平台名称切换上方热图。跨平台合并时，重合的日期只计一次。</span></p>
+    </section>
+    <aside class="notes">
+      <b><span class="copy-en">How to read the figures</span><span class="copy-zh">统计口径</span></b>
+      <p><span class="copy-en">The citywide total includes every qualifying post. We link a post to a checkpoint only if it identifies a single site. Photos and videos inherit that label, which does not establish where they were taken.</span><span class="copy-zh">全港统计包括所有符合条件的记录。仅明确指向一个口岸的帖子计入该口岸，图片和视频沿用帖子的口岸标签。口岸标签不代表实际拍摄地点。</span></p>
+      <p><span class="copy-en">One qualifying post is enough for coverage. Text includes titles, captions and tags. Photos exclude video thumbnails. Videos require decodable footage. The three media types can come from separate posts. A gap in the archive tells us nothing about the number of visitors.</span><span class="copy-zh">有一条符合条件的记录即算覆盖。文本含标题、说明和标签，照片不含视频封面，视频须有可解码的实际画面。三类数据可来自不同帖子。未采到数据不代表没有游客。</span></p>
+      <p><span class="copy-en">The archive includes historical posts collected later. Collection records start on 10 November 2026. Publication dates use Hong Kong time and do not establish what was available for past forecasts.</span><span class="copy-zh">档案含历史补采，最早记录的采集日期为 2026 年 11 月 10 日。按香港发布日期回看，不能推定历史预测时已经取得这些数据。</span></p>
+      <p><span class="copy-en">Windows can overlap and cross month or year boundaries. We count complete windows by their end date. Post totals count posts published on eligible end dates once each.</span><span class="copy-zh">滚动窗口会重叠，可跨月或跨年。只统计档案期内完整的窗口，按结束日归月。记录数按有效结束日当天发布的帖子计数，每条只计一次。</span></p>
+    </aside>
+  </main>
+</body>
+</html>

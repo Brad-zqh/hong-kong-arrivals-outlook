@@ -8,6 +8,10 @@ assets/west-kowloon.webp
 checkpoint-evidence.js
 checkpoint-locations.js
 checkpoint-map.js
+coverage.html
+coverage.css
+coverage.js
+coverage-months.js
 en/index.html
 en/methods.html
 exports/multimodal-historical.csv
