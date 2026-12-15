@@ -75,6 +75,22 @@ def build(out):
                 raise ValueError('Invalid historical interval')
     if [sum(p[j] for p in study['platforms']) for j in range(1,5)] != [846,503,237,216]:
         raise ValueError('Unexpected input counts')
+    # Weekly denominators only, one per historical series and origin.
+    scales = read_script(files['weekly-scale.js'])
+    if len(scales) != 8 or any(len(row) != 20 or any(
+            type(v) not in (float,int) or not math.isfinite(v) or v <= 0 for v in row)
+            for row in scales):
+        raise ValueError('Expected a positive historical scale per series')
+    total_winkler = 0.0
+    inside = 0
+    for idx, window in enumerate(study['history']):
+        for cell, (lo,point,hi,y) in enumerate(window['values']):
+            if cell % 15 == 0:
+                continue
+            inside += int(lo <= y <= hi)
+            total_winkler += (hi-lo+2/.30*max(lo-y,y-hi,0))/scales[idx][cell//15]
+    if inside != 1528 or abs(total_winkler/2240 - 2.598109970672855) > 1e-6:
+        raise ValueError('Interval score does not match the reviewed historical run')
     # Rows follow the eight public windows. Pairs are MASE7 and MAE, days 2–15.
     runs = read_script(files['forecast-runs.js'])
     if (len(runs) != 8 or any(len(row) != 3 for row in runs)
@@ -85,6 +101,9 @@ def build(out):
         mae = sum(abs(v[1]-v[3]) for j,v in enumerate(panel['values']) if j%15) / 280
         if abs(mae-runs[i][0][1]) >= 0.001:
             raise ValueError('Backtest windows out of order')
+        mase = sum(abs(v[1]-v[3])/scales[i][j//15] for j,v in enumerate(panel['values']) if j%15)/280
+        if abs(mase-runs[i][0][0]) >= 1e-6:
+            raise ValueError('Point score does not match the reviewed historical run')
     for i, model in enumerate(study['score'][:3]):
         for j in (0,1):
             if not math.isclose(sum(r[i][j] for r in runs)/8, model[j+1], abs_tol=1e-7):

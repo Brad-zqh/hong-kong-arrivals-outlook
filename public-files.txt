@@ -77,3 +77,7 @@ research.css
 research.html
 research.js
 style.css
+weekly-scale.js
+tracks.css
+tracks.js
+assets/harbour-night.webp
