@@ -33,11 +33,15 @@ jobs:
           TRIGGER: ${{ github.event_name }}
         run: |
           today="$(TZ=Asia/Hong_Kong date +%Y%m%d)"
-          if [[ "$TRIGGER" != schedule || "$today" -le 20270430 ]]; then
+          hour="$(TZ=Asia/Hong_Kong date +%Y%m%d%H)"
+          if [[ "$hour" -ge 2027011012 && "$today" -le 20270430 ]]; then
+            echo "refresh=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ "$TRIGGER" != schedule || ( "$hour" -ge 2027011012 && "$today" -le 20270430 ) ]]; then
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Refresh public source status
-        if: steps.window.outputs.publish == 'true'
+        if: steps.window.outputs.refresh == 'true'
         run: python -B refresh_sources.py
       - name: Configure Pages
         if: steps.window.outputs.publish == 'true'

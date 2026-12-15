@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import re
 import shutil
 from html.parser import HTMLParser
@@ -58,6 +59,24 @@ def build(out):
     rounds = read_script(files['rehearsal.js'])['rounds']
     if len(rounds) != 5 or any(len(r['data']) != 300 or max(d[0] for d in r['data']) > '2026-04-30' for r in rounds):
         raise ValueError('Historical rounds only')
+    study = read_script(files['forecast-samples.js'])
+    if (set(study) != {'history', 'ports', 'platforms', 'score', 'digest', 'cues'} or len(study['ports']) != 10
+            or study['cues'] != [26,24,20,9,3,2]):
+        raise ValueError('Unexpected forecast fields')
+    if [r['start'] for r in study['history']] != [
+            f'2026-{month:02d}-{day:02d}' for month in range(7,11) for day in (1,15)]:
+        raise ValueError('Only the eight pre-competition backtests are public')
+    for panel in study['history']:
+        if set(panel) != {'start','values'} or len(panel['values']) != 300:
+            raise ValueError('Incomplete historical data')
+        for row in panel['values']:
+            if (len(row) != 4 or not all(type(x) in (float,int) and math.isfinite(x) and x>=0 for x in row)
+                    or not row[0] <= row[1] <= row[2]):
+                raise ValueError('Invalid historical interval')
+    if [sum(p[j] for p in study['platforms']) for j in range(1,5)] != [846,503,237,216]:
+        raise ValueError('Unexpected input counts')
+    if 'window.IKUN_LOCAL_BOOK=' in files['index.html'].read_text(encoding='utf8'):
+        raise ValueError('The local copy must stay outside the public tree')
     origins = read_script(files['research-data/study.js'])['origins']
     if any(day > '2026-10-19' or f'research-data/{day}.js' not in files for day in origins):
         raise ValueError('Unexpected evaluation origin')
